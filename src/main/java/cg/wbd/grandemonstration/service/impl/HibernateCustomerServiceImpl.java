@@ -28,7 +28,8 @@ public class HibernateCustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public List<Customer> findAll() {
+    public List<Customer> findAll() throws Exception {
+        if (true) throw new Exception("a dummy exception");
         String queryStr = "SELECT c FROM Customer AS c";
         TypedQuery<Customer> query = entityManager.createQuery(queryStr, Customer.class);
         return query.getResultList();

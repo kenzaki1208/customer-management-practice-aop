@@ -5,7 +5,7 @@ import cg.wbd.grandemonstration.model.Customer;
 import java.util.List;
 
 public interface CustomerService {
-    List<Customer> findAll();
+    List<Customer> findAll() throws Exception;
 
     Customer findOne(Long id);
 

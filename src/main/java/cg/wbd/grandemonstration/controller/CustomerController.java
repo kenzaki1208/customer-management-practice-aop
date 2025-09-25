@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("customers")
@@ -19,19 +20,23 @@ public class CustomerController {
     private CustomerService customerService;
 
     @GetMapping
-    public ModelAndView showList() {
+    public ModelAndView showList() throws Exception {
         ModelAndView modelAndView = new ModelAndView("customers/list");
         List<Customer> customers = customerService.findAll();
         modelAndView.addObject("customers", customers);
         return modelAndView;
     }
 
-    @GetMapping("{id}")
-    public ModelAndView showInformation(@PathVariable Long id) {
-        ModelAndView modelAndView = new ModelAndView("customers/info");
-        Customer customer = customerService.findOne(id);
-        modelAndView.addObject("customer", customer);
-        return modelAndView;
+    @GetMapping("/{id}")
+    public ModelAndView showInformation(@PathVariable("id") Long id) {
+        try {
+            ModelAndView modelAndView = new ModelAndView("/customers/info");
+            Optional<Customer> customerOptional = Optional.ofNullable(customerService.findOne(id));
+            modelAndView.addObject("customer", customerOptional.get());
+            return modelAndView;
+        } catch (Exception e) {
+            return new ModelAndView("redirect:/customers");
+        }
     }
 
     @PostMapping
